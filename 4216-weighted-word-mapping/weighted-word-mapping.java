@@ -1,6 +1,7 @@
 class Solution {
     public String mapWordWeights(String[] words, int[] weights) {
         String str="";
+        char result[]=new char[words.length];
         for(int i=0;i<words.length;i++){
             int sum=0;
             String s=words[i];
@@ -8,8 +9,8 @@ class Solution {
                 char ch=s.charAt(j);
                 sum+=weights[(ch-'a')];
             }
-            str+=(char)('z'-(sum%26));
+            result[i]=(char)('z'-(sum%26));
         }
-        return str;
+        return new String(result);
     }
 }
